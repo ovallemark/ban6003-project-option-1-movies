@@ -1,0 +1,33 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Movie identifier for each movie.,movies,No transformation or derivation.,"Primary key for movies table, rating_summary, and ABT."
+tmdbId,int64,TMDB identifier for each movie.,movies,No transformation or derivation.,Primary key for credits and keywords tables.
+imdb_id,str,IMDB identifier for each movie.,movies,No transformation or derivation.,No specific note or concern.
+title,str,Movie title.,movies,No transformation or derivation.,No specific note or concern.
+original_title,str,Original title of the movie.,movies,No transformation or derivation.,No specific note or concern.
+original_language,str,Original language of the movie.,movies,No transformation or derivation.,No specific note or concern.
+release_date,datetime64[us],Original release date of the movie.,movies,No transformation or derivation.,No specific note or concern.
+runtime,float64,Length of the movie.,movies,No transformation or derivation.,No specific note or concern.
+budget,int64,Budget of the movie.,movies,No transformation or derivation.,No specific note or concern.
+revenue,float64,Movie revenue.,movies,No transformation or derivation.,Movies with no revenue have a zero value.
+popularity,float64,Popularity score.,movies,No transformation or derivation.,No specific note or concern.
+vote_average,float64,Average vote score.,movies,No transformation or derivation.,Independent rating not to be confused with the calculated user rating average.
+vote_count,Int64,Number of votes.,movies,No transformation or derivation.,Number of independent ratings not to be confused with the calculated user rating count.
+genres,str,Movie genre.,movies,No transformation or derivation.,No specific note or concern.
+production_companies,str,Production companies of the movie.,movies,No transformation or derivation.,No specific note or concern.
+production_countries,str,Countries movie was produced.,movies,No transformation or derivation.,No specific note or concern.
+adult,bool,Adult classification.,movies,No transformation or derivation.,No specific note or concern.
+status,str,Status of the movie.,movies,No transformation or derivation.,Missing values in 0.02% of records.
+genres_list,str,Genres associated with the movie.,movies,No transformation or derivation.,Missing values in 0.39% of records.
+primary_genre,str,Primary genre of the movie.,movies,No transformation or derivation.,Missing values in 0.39% of records.
+release_year,int64,Year movie was released.,movies,No transformation or derivation.,No specific note or concern.
+user_rating_mean,float64,Average user rating of the movie.,ratings,Aggregated by movieId using the mean.,57 movies have no rating records and excluded from this field's calculation.
+user_rating_count,float64,Number of ratings of the movie.,ratings,Aggregated by movieId using the count.,57 movies have no rating records and excluded from this field's calculation.
+user_rating_std,float64,Standard deviation of ratings.,ratings,Aggregated by movieId using the standard deviation.,Movies with less than two ratings or no rating records will have missing values.
+first_rating_date,datetime64[us],Date of the first rating.,ratings,Aggregated by movieId using the minimum date.,57 movies have no rating records and excluded from this field's calculation.
+last_rating_date,datetime64[us],Date of the last rating.,ratings,Aggregated by movieId using the maximum date.,57 movies have no rating records and excluded from this field's calculation.
+director,str,Director of the movie.,credits,No transformation or derivation.,Missing in approximately 0.26% of records.
+top_cast,str,List of top cast members.,credits,No transformation or derivation.,Missing in approximately 0.99% of records.
+keywords_list,str,List of keywords associated with the movie.,keywords,No transformation or derivation.,Missing in approximately 8.38% of records.
+has_revenue,Int64,Revenue greater than zero indicator.,movies,Identified as having revenue greater than 0.,0 = movies with no or nonnumeric revenue.
+rating_target_eligible,bool,At least 20 user ratings indicator.,ratings,user_rating_count greater than or equal to 20.,True = movies with at least 20 user ratings.
+high_user_rating,Int64,At least 3.75 user rating for eligible movies.,ratings,user_rating_mean is greater than or equal to 3.75 and rating_target_eligible is True.,"1 = movies with at least 3.75 avg rating and at least 20 user ratings. 0 = Average user rating below 3.75, with at least 20 user ratings. Missing = Fewer than 20 user ratings."
